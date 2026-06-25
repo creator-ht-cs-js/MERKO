@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<header>
+
+    <nav>
+        <a href="validation.html"></a>
+    </nav>
+</header>
+<meta charset="UTF-8">
+<title>Paiement</title>
+
+<style>
+nav a {
+
+
+}
+
+body {
+    background:#0f172a;
+    color:white;
+    font-family:arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.form {
+    background:#1e293b;
+    padding:75px;
+    border-radius:60px;
+    width:250px;
+    height:400px
+}
+
+input {
+    width:100%;
+    padding:5px;
+    margin:5px 0;
+    border:none;
+    border-radius:40px;
+    color:black
+}
+
+button {
+    width:100%;
+    padding:5px;
+    background:#38bdf8;
+    border:none;
+    border-radius:40px;
+    color:black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form">
+<h2>Paiement</h2>
+
+<form onsubmit="pay(event)">
+<input placeholder="Nom" required>
+<input placeholder="Prenom" required>
+<input placeholder="Numéro carte" required>
+<input placeholder="Expiration" required>
+<input placeholder="CVV" required>
+
+<h2>Lieu de livraison</h2>
+
+<input placeholder="ville" required>
+<input placeholder="adresse" required>
+<button>Payer</button>
+</form>
+</div>
+
+<script>
+function pay(e){
+    e.preventDefault();
+    alert("Paiement validé avec succes");
+    localStorage.removeItem("cart");
+    window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

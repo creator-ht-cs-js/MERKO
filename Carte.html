@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Panier</title>
+
+<style>
+body { font-family:arial; background:#0f172a; color:white; }
+
+.container {
+    max-width:600px;
+    margin:auto;
+    padding:20px;
+}
+
+.item {
+    background:#1e293b;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+}
+
+button {
+    background:red;
+    border:none;
+    color:white;
+    padding:5px 10px;
+    border-radius:20px ;
+}
+.total {
+    margin-top:20px;
+    font-size:20px;
+}
+a {
+    display:block;
+    margin-top:20px;
+    background:#38bdf8;
+    padding:10px;
+    text-align:center;
+    border-radius:20px;
+    text-decoration:none;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🛒 Panier</h1>
+<div id="list"></div>
+<div class="total" id="total"></div>
+
+<a href="checkout.html">Payer</a>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = 0;
+
+cart.forEach((item,i)=>{
+    total += item.price;
+    document.getElementById("list").innerHTML += `
+        <div class="item">
+            ${item.name} - ${item.price}FCFA
+            <button onclick="del(${i})">X</button>
+        </div>
+    `;
+});
+
+document.getElementById("total").innerText = "Total: "+total+"FCFA";
+
+function del(i){
+    cart.splice(i,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+</script>
+
+</body>
+</html>
